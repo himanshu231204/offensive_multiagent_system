@@ -1,0 +1,236 @@
+# Metadata for tools exposed to agents. Wrappers enforce the real safety gates;
+# this registry only informs scoring and tool selection.
+tools:
+  scan_ports:
+    agent: recon
+    binary: nmap
+    category: recon
+    live_capable: true
+    stealth: 0.50
+    reliability: 0.90
+    description: "TCP port and service scan"
+  detect_services:
+    agent: recon
+    binary: nmap
+    category: recon
+    live_capable: true
+    stealth: 0.55
+    reliability: 0.90
+    description: "Service/version detection on one port"
+  os_fingerprint:
+    agent: recon
+    binary: nmap
+    category: recon
+    live_capable: true
+    stealth: 0.45
+    reliability: 0.80
+    description: "Operating-system fingerprinting"
+  scan_subdomains:
+    agent: recon
+    binary: subfinder
+    category: recon
+    live_capable: true
+    stealth: 0.90
+    reliability: 0.85
+    description: "Passive subdomain enumeration"
+  crawl_website:
+    agent: recon
+    binary: null
+    category: web_recon
+    live_capable: true
+    stealth: 0.80
+    reliability: 0.70
+    description: "Same-host web crawling"
+  discover_endpoints:
+    agent: recon
+    binary: null
+    category: web_recon
+    live_capable: true
+    stealth: 0.80
+    reliability: 0.65
+    description: "Endpoint discovery from links and robots.txt"
+  extract_tech_stack:
+    agent: recon
+    binary: null
+    category: web_recon
+    live_capable: true
+    stealth: 0.90
+    reliability: 0.70
+    description: "Header/HTML technology fingerprinting"
+  grab_headers:
+    agent: recon
+    binary: null
+    category: web_recon
+    live_capable: true
+    stealth: 0.90
+    reliability: 0.85
+    description: "HTTP response header capture"
+  check_vulnerabilities:
+    agent: recon
+    binary: null
+    category: vuln_scan
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.60
+    description: "Static CVE/severity lookup"
+  fingerprint_cms:
+    agent: recon
+    binary: null
+    category: vuln_scan
+    live_capable: true
+    stealth: 0.85
+    reliability: 0.65
+    description: "CMS fingerprinting"
+  check_ssl_tls:
+    agent: recon
+    binary: null
+    category: vuln_scan
+    live_capable: true
+    stealth: 0.90
+    reliability: 0.75
+    description: "TLS certificate and protocol check"
+  run_exploit:
+    agent: exploit
+    binary: null
+    category: exploit
+    live_capable: false
+    stealth: 0.40
+    reliability: 0.50
+    description: "Registered exploit-module dispatcher"
+  brute_force_login:
+    agent: exploit
+    binary: hydra
+    category: exploit
+    live_capable: true
+    stealth: 0.15
+    reliability: 0.55
+    description: "Credential testing with hydra"
+  test_sql_injection:
+    agent: exploit
+    binary: sqlmap
+    category: exploit
+    live_capable: true
+    stealth: 0.35
+    reliability: 0.70
+    description: "SQL injection testing with sqlmap"
+  test_xss:
+    agent: exploit
+    binary: null
+    category: exploit
+    live_capable: true
+    stealth: 0.55
+    reliability: 0.45
+    description: "Reflected XSS marker test"
+  check_command_injection:
+    agent: exploit
+    binary: null
+    category: exploit
+    live_capable: false
+    stealth: 0.40
+    reliability: 0.30
+    description: "Manual/plugin command-injection check"
+  test_file_inclusion:
+    agent: exploit
+    binary: null
+    category: exploit
+    live_capable: false
+    stealth: 0.40
+    reliability: 0.30
+    description: "Manual/plugin file-inclusion check"
+  capture_flag_or_proof:
+    agent: exploit
+    binary: null
+    category: evidence
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.95
+    description: "Persist proof/evidence text"
+  enum_users:
+    agent: exploit
+    binary: "nxc"
+    category: ad_discovery
+    live_capable: true
+    stealth: 0.50
+    reliability: 0.65
+    description: "AD user enumeration"
+  enum_shares:
+    agent: exploit
+    binary: "nxc"
+    category: ad_discovery
+    live_capable: true
+    stealth: 0.50
+    reliability: 0.65
+    description: "SMB share enumeration"
+  enum_group_policies:
+    agent: exploit
+    binary: "nxc"
+    category: ad_discovery
+    live_capable: true
+    stealth: 0.50
+    reliability: 0.60
+    description: "Group policy enumeration"
+  test_password_reuse:
+    agent: exploit
+    binary: "nxc"
+    category: ad_discovery
+    live_capable: true
+    stealth: 0.35
+    reliability: 0.55
+    description: "Credential reuse testing"
+  check_privilege_escalation:
+    agent: exploit
+    binary: null
+    category: ad_discovery
+    live_capable: false
+    stealth: 0.85
+    reliability: 0.50
+    description: "Privilege-escalation checklist"
+  build_attack_graph:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.95
+  find_attack_paths:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.95
+  find_shortest_path_to_crown_jewel:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.95
+  identify_pivot_points:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.95
+  calculate_attack_likelihood:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.90
+  map_lateral_movement:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.90
+  calculate_asset_importance:
+    agent: attack_path
+    binary: null
+    category: graph
+    live_capable: false
+    stealth: 1.00
+    reliability: 0.90

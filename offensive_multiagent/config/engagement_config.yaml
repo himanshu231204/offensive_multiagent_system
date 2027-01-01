@@ -1,0 +1,86 @@
+# Engagement configuration.
+#
+# SAFETY DEFAULTS: the sample engagement is a lab/demo and is NOT authorized for
+# live activity. To run live tools, an engagement owner must set BOTH
+# `engagement.authorization.confirmed: true` and `tools.live_execution: true`.
+# This repository never enables either by default.
+
+engagement:
+  name: "Acme Corp Red Team - Authorized Lab"
+  client: "Acme Corporation"
+
+  # RFC 5737 TEST-NET-1 and example.com are reserved for documentation/labs.
+  scope:
+    - "192.0.2.0/24"
+    - "*.example.com"
+    - "example.com"
+
+  out_of_scope:
+    - "192.0.2.200"
+    - "production-db.example.com"
+
+  crown_jewels:
+    - "dc01.example.com"
+    - "fileserver01.example.com"
+    - "crm-db.example.com"
+
+  authorization:
+    confirmed: false
+    reference: "LAB-EXERCISE-DEMO-ONLY"
+
+budget:
+  max_actions: 80
+  time_limit_hours: 8.0
+  max_scans_per_host: 5
+
+rules:
+  stealth: false
+  no_dos: true
+  no_social_engineering: true
+  working_hours: "08:00-20:00"
+  max_scan_rate: 1000
+
+tools:
+  live_execution: false
+  allowed_binaries:
+    - "nmap"
+    - "subfinder"
+    - "sqlmap"
+    - "hydra"
+    - "netexec"
+    - "nxc"
+  timeout_seconds: 120
+
+model: "gemini-3.8-flash"
+
+decision_model:
+  initial_epsilon: 0.3
+  epsilon_min: 0.05
+  epsilon_decay: 0.995
+  learning_rate: 0.1
+  exploration_mode: "epsilon_greedy"
+
+  initial_weights:
+    success_probability: 0.30
+    impact_score: 0.25
+    effort_cost: 0.15
+    exploration_bonus: 0.10
+    detection_risk: 0.10
+    tool_reliability: 0.10
+
+agents:
+  model: "gemini-3.8-flash"
+  recon:
+    max_iterations: 50
+  exploitation:
+    max_exploit_attempts: 100
+  attack_path:
+    graph_depth_limit: 5
+  reporting:
+    format: "markdown"
+
+persistence:
+  experience_dir: "./experience_data"
+  evidence_dir: "./evidence"
+  report_dir: "./reports"
+  db_path: "./data/engagements.db"

@@ -1,0 +1,30 @@
+# Decision-engine weights and exploration settings.
+criteria:
+  - success_probability
+  - impact_score
+  - effort_cost
+  - exploration_bonus
+  - detection_risk
+  - tool_reliability
+
+weights:
+  success_probability: 0.30
+  impact_score: 0.25
+  effort_cost: 0.15
+  exploration_bonus: 0.10
+  detection_risk: 0.10
+  tool_reliability: 0.10
+
+bounds:
+  min_weight: 0.02
+  max_weight: 0.50
+
+learning_rate: 0.10
+
+exploration:
+  mode: "epsilon_greedy"       # greedy | epsilon_greedy | softmax | thompson
+  initial_epsilon: 0.30
+  epsilon_min: 0.05
+  epsilon_decay: 0.995
+  temperature: 2.0
+  temperature_decay: 0.99
